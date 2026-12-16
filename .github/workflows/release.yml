@@ -81,6 +81,7 @@ jobs:
   upload_pypi:
     needs: [build_wheels, build_sdist]
     runs-on: ubuntu-latest
+    environment: release
     permissions:
       # Required for PyPI trusted publishing.
       id-token: write
