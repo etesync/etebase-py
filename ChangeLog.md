@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 0.32.1
+* Update dependencies to fix security issues, including the bundled OpenSSL (now 3.6.3)
+* Bump etebase dependency to 0.6.5
+
 ## Version 0.32.0
 * Ship a single abi3 wheel per platform that supports Python 3.9 and newer
 * Port bindings from flapigen/rust-cpython to PyO3, fixing crashes with newer Python versions (e.g. 3.14)
