@@ -15,5 +15,5 @@ crate-type = ["cdylib"]
 
 [dependencies]
 pyo3 = { version = "0.30", features = ["extension-module", "abi3-py39"] }
-openssl = { version = "0.10.55", features = ["vendored"] }
-etebase = { version = "^0.6.1" }
+openssl = { version = "0.10.80", features = ["vendored"] }
+etebase = { version = "^0.6.5" }
