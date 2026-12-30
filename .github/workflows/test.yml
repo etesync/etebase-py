@@ -5,8 +5,10 @@ on: [push, pull_request]
 jobs:
   test:
     name: Run tests
-    runs-on: ubuntu-latest
+    # Python 3.9 isn't available for newer Ubuntu runners.
+    runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
         # The oldest and newest supported versions, since a single abi3 wheel covers them all.
         python-version: ['3.9', '3.14']
