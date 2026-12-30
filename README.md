@@ -33,3 +33,15 @@ maturin build --release
 The extension is built against the Python stable ABI (abi3), so the resulting wheel works on Python 3.9 and newer.
 
 For development, `maturin develop` builds and installs the package into the current virtualenv.
+
+## Tests
+
+The tests run against a local test server:
+
+```
+docker run -d -p 3735:3735 etesync/test-server:latest
+pip install -e .
+python -m unittest discover -v tests
+```
+
+Set `ETEBASE_TEST_SERVER_URL` to use a different server.

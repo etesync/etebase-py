@@ -1,0 +1,40 @@
+name: Tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    name: Run tests
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # The oldest and newest supported versions, since a single abi3 wheel covers them all.
+        python-version: ['3.9', '3.14']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions-rs/toolchain@v1
+        with:
+          profile: minimal
+          toolchain: stable
+          override: true
+
+      - uses: Swatinem/rust-cache@v2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run local test server
+        run: |
+          docker run -d -p 3735:3735 etesync/test-server:latest
+          timeout 60 sh -c 'until curl -s -o /dev/null localhost:3735; do sleep 1; done'
+
+      - name: Build and install
+        run: python -m pip install -e .
+
+      - name: Run tests
+        env:
+          ETEBASE_TEST_SERVER_URL: http://localhost:3735
+        run: python -m unittest discover -v tests

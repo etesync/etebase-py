@@ -6,3 +6,5 @@ __pycache__
 /build/
 /dist/
 /etebase.egg-info/
+
+/etebase/*.so
